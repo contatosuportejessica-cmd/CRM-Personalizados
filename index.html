@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-palette="rosa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Personalizados — Gestão completa para seu negócio</title>
+  <meta name="description" content="CRM Personalizados — sistema de gestão para empresas de personalizados e balões: clientes, eventos, estoque, locações, precificação e finanças.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/theme-2026.css">
+  <link rel="stylesheet" href="css/theme-palettes.css">
+  <script src="js/theme-manager.js" defer></script>
+  <script src="js/system-downloader.js" defer></script>
+  <script src="js/vendor/chart.umd.min.js"></script>
+<script defer src="__l5e/events.js" data-artifact-kind="live_preview" data-artifact-id="ff106b2c58f752bd177532bf876cbd5c515e40b7" data-commit-sha="ff106b2c58f752bd177532bf876cbd5c515e40b7" data-context-token="v1.eyJwcm9qZWN0X2lkIjoiMjNjMjdkZTItZWEzNC00MTY5LTg4MzAtNzJhNzExZDY3YzJmIiwiYXJ0aWZhY3Rfa2luZCI6ImxpdmVfcHJldmlldyIsImFydGlmYWN0X2lkIjoiZmYxMDZiMmM1OGY3NTJiZDE3NzUzMmJmODc2Y2JkNWM1MTVlNDBiNyIsImNvbW1pdF9zaGEiOiJmZjEwNmIyYzU4Zjc1MmJkMTc3NTMyYmY4NzZjYmQ1YzUxNWU0MGI3IiwiZXhwIjoxNzgyNDMyMjM0fQ.gDMLF440TSZG2wkz7eFpNA29wHBuVj64WpsT4qeYdm4"></script></head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════════════════ -->
+<div id="loading-screen">
+  <div class="loading-logo">🎈</div>
+  <div class="loading-text">Carregando seu negócio…</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TOAST NOTIFICATIONS
+══════════════════════════════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP LAYOUT
+══════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ──────── SIDEBAR ──────── -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5c3.6 0 6.5 3 6.5 7 0 4-2.9 7.5-6.5 7.5S5.5 13.5 5.5 9.5c0-4 2.9-7 6.5-7Z" fill="currentColor" fill-opacity=".18"/>
+          <path d="M12 17v2"/>
+          <path d="M10.5 19c.5 1 2.5 1 3 0"/>
+        </svg>
+      </div>
+      <div class="brand-name">CRM Personalizados</div>
+      <div class="brand-tagline">Gestão completa para seu negócio</div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label" data-i18n="nav.section.overview">Visão Geral</div>
+      <button class="nav-link" data-section="dashboard" onclick="navigateTo('dashboard')">
+        <span class="nav-icon">📊</span><span class="nav-label" data-i18n="nav.dashboard">Painel</span>
+      </button>
+      <button class="nav-link" data-section="analytics" onclick="navigateTo('analytics')">
+        <span class="nav-icon">📈</span><span class="nav-label" data-i18n="nav.analytics">Análises</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label" data-i18n="nav.section.operations">Operações</div>
+      <button class="nav-link" data-section="clients" onclick="navigateTo('clients')">
+        <span class="nav-icon">👥</span><span class="nav-label" data-i18n="nav.clients">Clientes</span>
+      </button>
+      <button class="nav-link" data-section="events" onclick="navigateTo('events')">
+        <span class="nav-icon">📅</span><span class="nav-label" data-i18n="nav.events">Eventos</span>
+      </button>
+      <button class="nav-link" data-section="calendar" onclick="navigateTo('calendar')">
+        <span class="nav-icon">📆</span><span class="nav-label" data-i18n="nav.calendar">Agenda</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label" data-i18n="nav.section.design">Design & Estoque</div>
+      <button class="nav-link" data-section="recipes" onclick="navigateTo('recipes')">
+        <span class="nav-icon">🎈</span><span class="nav-label" data-i18n="nav.recipes">Catálogo de Receitas</span>
+      </button>
+      <button class="nav-link" data-section="inventory" onclick="navigateTo('inventory')">
+        <span class="nav-icon">📦</span><span class="nav-label" data-i18n="nav.inventory">Estoque</span>
+      </button>
+      <button class="nav-link" data-section="rentals" onclick="navigateTo('rentals')">
+        <span class="nav-icon">🎪</span><span class="nav-label" data-i18n="nav.rentals">Locações</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label" data-i18n="nav.section.business">Negócio</div>
+      <button class="nav-link" data-section="pricing" onclick="navigateTo('pricing')">
+        <span class="nav-icon">💰</span><span class="nav-label" data-i18n="nav.pricing">Precificação</span>
+      </button>
+      <button class="nav-link" data-section="finances" onclick="navigateTo('finances')">
+        <span class="nav-icon">💳</span><span class="nav-label" data-i18n="nav.finances">Financeiro</span>
+      </button>
+      <button class="nav-link" data-section="employees" onclick="navigateTo('employees')">
+        <span class="nav-icon">👷</span><span class="nav-label" data-i18n="nav.team">Equipe</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label" data-i18n="nav.section.growth">Crescimento</div>
+      <button class="nav-link" data-section="marketing" onclick="navigateTo('marketing')">
+        <span class="nav-icon">📣</span><span class="nav-label" data-i18n="nav.marketing">Marketing</span>
+      </button>
+      <button class="nav-link" data-section="suppliers" onclick="navigateTo('suppliers')">
+        <span class="nav-icon">🏭</span><span class="nav-label" data-i18n="nav.suppliers">Fornecedores</span>
+      </button>
+      <button class="nav-link" data-section="mileage" onclick="navigateTo('mileage')">
+        <span class="nav-icon">🚗</span><span class="nav-label" data-i18n="nav.mileage">Quilometragem</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <button class="nav-link" data-section="help" onclick="navigateTo('help')">
+        <span class="nav-icon">❓</span><span class="nav-label">Central de Ajuda</span>
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <button class="nav-link" data-section="settings" onclick="navigateTo('settings')">
+        <span class="nav-icon">⚙️</span><span class="nav-label" data-i18n="nav.settings">Configurações</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-sidebar-backup" onclick="exportFullBackup()" data-i18n="btn.backup_data">⬇️ Fazer Backup</button>
+    </div>
+  </nav>
+
+  <!-- ──────── CONTEÚDO PRINCIPAL ──────── -->
+  <div class="main-content">
+
+    <!-- TOPO -->
+    <header class="top-header">
+      <button id="sidebar-toggle" title="Recolher / expandir menu" aria-label="Recolher menu">☰</button>
+      <button id="menu-toggle" title="Abrir menu" aria-label="Abrir menu">☰</button>
+      <div class="header-search">
+        <input type="text" id="global-search" placeholder="Buscar clientes, eventos...">
+        <div id="search-results" class="search-results-dropdown hidden"></div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" title="Alternar modo claro/escuro">🌙</button>
+      </div>
+    </header>
+
+    <!-- LEMBRETE DE BACKUP -->
+    <div id="backup-reminder" class="backup-bar hidden">
+      <span>💾 Você tem alterações não salvas. Exporte um backup para proteger seus dados.</span>
+      <button id="backup-export-now" class="btn btn-sm btn-secondary" data-i18n="btn.export_now">Exportar agora</button>
+      <button id="backup-snooze" class="btn btn-sm btn-ghost">⏸ Pausar 24h</button>
+      <button id="backup-dismiss" class="btn btn-sm btn-ghost" data-i18n="btn.dismiss">Dispensar</button>
+    </div>
+
+    <!-- ════════════════════════════════════
+         SECTION: DASHBOARD
+    ═════════════════════════════════════ -->
+    <section id="section-dashboard" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-title" data-i18n="section.dashboard.title">🎈 Painel</div>
+          <div class="section-subtitle" data-i18n="section.dashboard.subtitle">Your balloon business command center</div>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="EventsModule.openForm()">+ Novo Evento</button>
+          <button class="btn btn-ghost" onclick="ClientsModule.openForm()" data-i18n="btn.add_client">+ Novo Cliente</button>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-gold"><div class="kpi-icon">💰</div><div class="kpi-value" id="kpi-total-revenue">—</div><div class="kpi-label" data-i18n="kpi.total_revenue">Receita Total</div></div>
+        <div class="kpi-card kpi-emerald"><div class="kpi-icon">📈</div><div class="kpi-value" id="kpi-net-profit">—</div><div class="kpi-label" data-i18n="kpi.net_profit">Lucro Líquido</div></div>
+        <div class="kpi-card"><div class="kpi-icon">📊</div><div class="kpi-value" id="kpi-profit-margin">—</div><div class="kpi-label" data-i18n="kpi.profit_margin">Margem de Lucro</div></div>
+        <div class="kpi-card kpi-accent"><div class="kpi-icon">📅</div><div class="kpi-value" id="kpi-upcoming-events">—</div><div class="kpi-label" data-i18n="kpi.upcoming_events">Próximos Eventos</div></div>
+        <div class="kpi-card"><div class="kpi-icon">👥</div><div class="kpi-value" id="kpi-active-clients">—</div><div class="kpi-label" data-i18n="kpi.active_clients">Clientes Ativos</div></div>
+        <div class="kpi-card"><div class="kpi-icon">💬</div><div class="kpi-value" id="kpi-open-quotes">—</div><div class="kpi-label" data-i18n="kpi.open_quotes">Orçamentos Abertos</div></div>
+        <div class="kpi-card kpi-danger"><div class="kpi-icon">💸</div><div class="kpi-value" id="kpi-total-expenses">—</div><div class="kpi-label" data-i18n="kpi.total_expenses">Despesas Totais</div></div>
+        <div class="kpi-card"><div class="kpi-icon">📦</div><div class="kpi-value" id="kpi-inventory-value">—</div><div class="kpi-label" data-i18n="kpi.inventory_value">Valor do Estoque</div></div>
+        <div class="kpi-card"><div class="kpi-icon">🎪</div><div class="kpi-value" id="kpi-rental-utilization">—</div><div class="kpi-label" data-i18n="kpi.rental_utilization">Utilização de Locações</div></div>
+        <div class="kpi-card"><div class="kpi-icon">👷</div><div class="kpi-value" id="kpi-labor-cost">—</div><div class="kpi-label" data-i18n="kpi.labor_cost">Custo de Mão de Obra (Mês)</div></div>
+        <div class="kpi-card kpi-gold"><div class="kpi-icon">💵</div><div class="kpi-value" id="kpi-month-revenue">—</div><div class="kpi-label" data-i18n="kpi.month_revenue">Receita (Mês)</div></div>
+        <div class="kpi-card kpi-emerald"><div class="kpi-icon">✨</div><div class="kpi-value" id="kpi-month-profit">—</div><div class="kpi-label" data-i18n="kpi.month_profit">Lucro (Mês)</div></div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-card-title" data-i18n="chart.monthly_revenue">📊 Receita vs Despesas Mensais</div>
+          <div class="chart-container"><canvas id="revenue-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title" data-i18n="chart.events_by_type">🎈 Eventos por Tipo</div>
+          <div class="chart-container"><canvas id="event-type-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title" data-i18n="chart.profit_trend">📈 Evolução do Lucro</div>
+          <div class="chart-container"><canvas id="profit-trend-chart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Bottom Grid -->
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <div class="dashboard-card-title" data-i18n="dashboard.upcoming">📅 Próximos Eventos</div>
+          <div id="upcoming-events"></div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-card-title" data-i18n="dashboard.alerts">🔔 Alerts & Reminders</div>
+          <div id="alerts-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: CLIENTS
+    ═════════════════════════════════════ -->
+    <section id="section-clients" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.clients.title">👥 Clientes</div><div class="section-subtitle" data-i18n="section.clients.subtitle">Central de relacionamento com clientes</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="ClientsModule.openForm()" data-i18n="btn.add_client">+ Novo Cliente</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="search-input-wrapper">
+            <input type="text" placeholder="Buscar clientes..." data-i18n-placeholder="misc.search_clients" oninput="ClientsModule.setSearch(this.value); ClientsModule.renderList()">
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="exportTableToCSV(['Nome','E-mail','Telefone','Origem','Adicionado'],ClientsModule.getFiltered().map(c=>[c.name,c.email,c.phone,c.referralSource||'Direto',c.createdAt?.slice(0,10)]),'clientes.csv')">⬇️ Exportar CSV</button>
+        </div>
+        <div class="table-scroll">
+          <div id="clients-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: EVENTS
+    ═════════════════════════════════════ -->
+    <section id="section-events" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.events.title">📅 Eventos</div><div class="section-subtitle" data-i18n="section.events.subtitle">Agende, acompanhe e gerencie cada evento</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="EventsModule.openForm()" data-i18n="btn.book_event">+ Novo Evento</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div class="filter-chips" id="event-status-filters"></div>
+          <div class="search-input-wrapper">
+            <input type="text" placeholder="Buscar eventos..." data-i18n-placeholder="misc.search_events" oninput="EventsModule.setSearch(this.value); EventsModule.renderList()">
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="exportTableToCSV(['Evento','Cliente','Data','Tipo','Situação','Valor'],EventsModule.getFiltered().map(e=>[e.name,e.clientName,e.date,e.eventType,e.status,e.totalAmount||0]),'eventos.csv')">⬇️ Exportar CSV</button>
+        </div>
+        <div class="table-scroll">
+          <div id="events-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: CALENDAR
+    ═════════════════════════════════════ -->
+    <section id="section-calendar" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.calendar.title">📆 Agenda de Eventos</div><div class="section-subtitle" data-i18n="section.calendar.subtitle">Visualização e linha do tempo dos eventos</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="EventsModule.openForm()" data-i18n="btn.book_event">+ Novo Evento</button>
+        </div>
+      </div>
+      <div class="section-panel">
+        <div id="calendar-container"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: DESIGN RECIPES
+    ═════════════════════════════════════ -->
+    <section id="section-recipes" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.recipes.title">🎈 Catálogo de Receitas</div><div class="section-subtitle" data-i18n="section.recipes.subtitle">Planejador de designs e composição de receitas</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="RecipesModule.openForm()" data-i18n="btn.new_recipe">+ Nova Receita</button>
+        </div>
+      </div>
+      <div class="table-toolbar mb-4" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;">
+        <div class="search-input-wrapper">
+          <input type="text" placeholder="Buscar receitas..." data-i18n-placeholder="misc.search_recipes" oninput="RecipesModule.setSearch(this.value); RecipesModule.renderList()">
+        </div>
+      </div>
+      <div id="recipes-list"></div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: INVENTORY
+    ═════════════════════════════════════ -->
+    <section id="section-inventory" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.inventory.title">📦 Estoque</div><div class="section-subtitle" data-i18n="section.inventory.subtitle">Controle todos os insumos e acessórios</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="InventoryModule.openForm()" data-i18n="btn.add_item">+ Adicionar Item</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="inventory-stats"></div>
+      <div class="table-container">
+        <div class="table-toolbar">
+          <select class="form-input" style="width:auto" onchange="InventoryModule.setFilter(this.value); InventoryModule.renderList()">
+            <option value="all" data-i18n="misc.all_categories">Todas as Categorias</option>
+            <option value="Balões">Balões</option><option value="Balões Metalizados">Balões Metalizados</option><option value="Acessórios">Acessórios</option><option value="Estruturas">Estruturas</option><option value="Pesos">Pesos</option><option value="Bombas">Bombas</option><option value="Painéis">Painéis</option><option value="Materiais de Evento">Materiais de Evento</option><option value="Fitas">Fitas</option><option value="Confetes">Confetes</option><option value="Outros">Outros</option>
+          </select>
+          <div class="search-input-wrapper">
+            <input type="text" placeholder="Buscar no estoque..." data-i18n-placeholder="misc.search_inventory" oninput="InventoryModule.setSearch(this.value); InventoryModule.renderList()">
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="exportTableToCSV(['Item','Categoria','Qtd','Custo Unitário','Valor Total'],InventoryModule.getFiltered().map(i=>[i.name,i.category,i.quantity,i.unitCost,(i.quantity||0)*(i.unitCost||0)]),'estoque.csv')">⬇️ Exportar CSV</button>
+        </div>
+        <div class="table-scroll">
+          <div id="inventory-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: RENTALS
+    ═════════════════════════════════════ -->
+    <section id="section-rentals" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.rentals.title">🎪 Gestão de Locações</div><div class="section-subtitle" data-i18n="section.rentals.subtitle">Painéis, suportes, adereços e mais</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="RentalsModule.openItemForm()" data-i18n="btn.add_rental_item">+ Novo Item de Locação</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="rental-stats"></div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(this,'rentals-tab-items')" data-i18n="tab.rental_inventory">Itens de Locação</button>
+        <button class="tab-btn" onclick="switchTab(this,'rentals-tab-history')" data-i18n="tab.rental_history">Histórico de Locações</button>
+      </div>
+      <div id="rentals-tab-items" class="tab-content active">
+        <div class="table-container">
+          <div class="table-scroll"><div id="rental-items-list"></div></div>
+        </div>
+      </div>
+      <div id="rentals-tab-history" class="tab-content">
+        <div class="table-container">
+          <div class="table-scroll"><div id="rental-history-list"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: PRICING ENGINE
+    ═════════════════════════════════════ -->
+    <section id="section-pricing" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.pricing.title">💰 Precificação</div><div class="section-subtitle" data-i18n="section.pricing.subtitle">Precificação inteligente e cálculo de lucro</div></div>
+      </div>
+      <div class="section-panel">
+        <div id="pricing-calculator"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: FINANCES
+    ═════════════════════════════════════ -->
+    <section id="section-finances" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.finances.title">💳 Financeiro</div><div class="section-subtitle" data-i18n="section.finances.subtitle">Receitas, despesas e controle de lucro</div></div>
+        <div class="section-actions">
+          <button class="btn btn-success" onclick="FinancesModule.openForm()" data-i18n="btn.add_transaction">+ Novo Lançamento</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="finance-stats"></div>
+      <div class="table-container">
+        <div class="table-toolbar">
+          <select id="finance-type-filter" class="form-input" style="width:auto">
+            <option value="all" data-i18n="misc.all_types">Todos os Tipos</option>
+            <option value="income" data-i18n="misc.income">Somente Receitas</option>
+            <option value="expense" data-i18n="misc.expense">Somente Despesas</option>
+          </select>
+          <div id="finance-drp"></div>
+          <button class="btn btn-ghost btn-sm" onclick="exportTableToCSV(['Data','Descrição','Tipo','Categoria','Valor'],FinancesModule.getFiltered().map(f=>[f.date,f.description,f.type,f.category,f.amount]),'financeiro.csv')">⬇️ Exportar CSV</button>
+        </div>
+        <div class="table-scroll">
+          <div id="finances-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: EMPLOYEES
+    ═════════════════════════════════════ -->
+    <section id="section-employees" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.employees.title">👷 Gestão de Equipe</div><div class="section-subtitle" data-i18n="section.employees.subtitle">Colaboradores, escalas e folhas de ponto</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="EmployeesModule.openForm()" data-i18n="btn.add_employee">+ Novo Funcionário</button>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(this,'emp-tab-list')" data-i18n="tab.team_members">Membros da Equipe</button>
+        <button class="tab-btn" onclick="switchTab(this,'emp-tab-timesheets')" data-i18n="tab.timesheets">Folhas de Horas</button>
+      </div>
+      <div id="emp-tab-list" class="tab-content active">
+        <div class="table-container">
+          <div class="table-scroll"><div id="employees-list"></div></div>
+        </div>
+      </div>
+      <div id="emp-tab-timesheets" class="tab-content">
+        <div class="table-container">
+          <div class="table-scroll"><div id="timesheets-list"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: MARKETING
+    ═════════════════════════════════════ -->
+    <section id="section-marketing" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.marketing.title">📣 Marketing</div><div class="section-subtitle" data-i18n="section.marketing.subtitle">Campanhas, agenda de conteúdo e acompanhamento de ROI</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="MarketingModule.openCampaignForm()" data-i18n="btn.add_campaign">+ Nova Campanha</button>
+          <button class="btn btn-ghost" onclick="MarketingModule.openPostForm()" data-i18n="btn.schedule_post">+ Agendar Postagem</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="marketing-stats"></div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(this,'mkt-tab-campaigns')" data-i18n="tab.campaigns">Campanhas</button>
+        <button class="tab-btn" onclick="switchTab(this,'mkt-tab-content')" data-i18n="tab.content_calendar">Agenda de Conteúdo</button>
+      </div>
+      <div id="mkt-tab-campaigns" class="tab-content active">
+        <div class="table-container">
+          <div class="table-scroll"><div id="campaigns-list"></div></div>
+        </div>
+      </div>
+      <div id="mkt-tab-content" class="tab-content">
+        <div class="table-container">
+          <div class="table-scroll"><div id="content-calendar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: SUPPLIERS
+    ═════════════════════════════════════ -->
+    <section id="section-suppliers" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.suppliers.title">🏭 Fornecedores</div><div class="section-subtitle" data-i18n="section.suppliers.subtitle">Vendor contacts and order history</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="SuppliersModule.openForm()" data-i18n="btn.add_supplier">+ Novo Fornecedor</button>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(this,'sup-tab-list')" data-i18n="tab.suppliers">Fornecedores</button>
+        <button class="tab-btn" onclick="switchTab(this,'sup-tab-orders')" data-i18n="tab.order_history">Histórico de Pedidos</button>
+      </div>
+      <div id="sup-tab-list" class="tab-content active">
+        <div id="suppliers-list"></div>
+      </div>
+      <div id="sup-tab-orders" class="tab-content">
+        <div class="table-container">
+          <div class="table-scroll"><div id="orders-list"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: MILEAGE
+    ═════════════════════════════════════ -->
+    <section id="section-mileage" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.mileage.title">🚗 Quilometragem Tracker</div><div class="section-subtitle" data-i18n="section.mileage.subtitle">Track business travel for tax deductions</div></div>
+        <div class="section-actions">
+          <button class="btn btn-primary" onclick="MileageModule.openForm()" data-i18n="btn.log_trip">+ Registrar Viagem</button>
+          <button class="btn btn-ghost" onclick="MileageModule.exportReport()" data-i18n="btn.tax_report">⬇️ Relatório Fiscal</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="mileage-stats"></div>
+      <div class="table-container">
+        <div class="table-toolbar">
+          <div id="mileage-drp"></div>
+        </div>
+        <div class="table-scroll"><div id="mileage-list"></div></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: ANALYTICS
+    ═════════════════════════════════════ -->
+    <section id="section-analytics" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.analytics.title">📈 Análises</div><div class="section-subtitle" data-i18n="section.analytics.subtitle">Deep insights into your business performance</div></div>
+      </div>
+      <div class="analytics-toolbar">
+        <label data-i18n="analytics.date_range">Data Range:</label>
+        <div id="analytics-drp"></div>
+      </div>
+      <div class="kpi-grid" id="analytics-kpis"></div>
+      <div class="charts-grid">
+        <div class="chart-card" style="grid-column: span 2" >
+          <div class="chart-card-title" data-i18n="chart.revenue_expenses">💰 Receita, Despesas e Lucro (6 Meses)</div>
+          <div class="chart-container" style="height:280px"><canvas id="analytics-revenue-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title" data-i18n="chart.expense_breakdown">🎯 Despesa Breakdown</div>
+          <div class="chart-container"><canvas id="analytics-expense-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title" data-i18n="chart.event_status">📅 Evento Situação Distribution</div>
+          <div class="chart-container"><canvas id="analytics-event-status-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title" data-i18n="chart.monthly_bookings">📊 Tendência de Reservas Mensais</div>
+          <div class="chart-container"><canvas id="analytics-bookings-chart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-title">💵 Receita por Tipo de Evento</div>
+          <div class="chart-container"><canvas id="analytics-revenue-by-type-chart"></canvas></div>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="section-panel">
+          <h4 class="mb-4" style="font-weight:700" data-i18n="analytics.expense_by_cat">Despesa Breakdown by Categoria</h4>
+          <div id="expense-category-table"></div>
+        </div>
+        <div class="section-panel">
+          <h4 class="mb-4" style="font-weight:700" data-i18n="analytics.events_by_status">Eventos por Situação</h4>
+          <div id="event-status-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: HELP
+    ═════════════════════════════════════ -->
+    <section id="section-help" class="section">
+      <div class="section-header">
+        <div><div class="section-title">❓ Central de Ajuda</div><div class="section-subtitle">Tudo o que você precisa saber para usar o sistema</div></div>
+      </div>
+      <div id="help-content"></div>
+    </section>
+
+    <!-- ════════════════════════════════════
+         SECTION: SETTINGS
+    ═════════════════════════════════════ -->
+    <section id="section-settings" class="section">
+      <div class="section-header">
+        <div><div class="section-title" data-i18n="section.settings.title">⚙️ Configurações</div><div class="section-subtitle" data-i18n="section.settings.subtitle">Configure your business and preferences</div></div>
+      </div>
+      <div id="settings-content"></div>
+    </section>
+
+  </div><!-- end .main-content -->
+</div><!-- end #app -->
+
+<!-- ═══════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════════ -->
+
+<!-- CLIENT MODAL -->
+<div id="client-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="client-modal-title">Novo Cliente</h3>
+      <button class="modal-close" onclick="closeModal('client-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="client-id">
+      <div class="form-grid">
+        <div class="form-group"><label>Nome Completo *</label><input class="form-input" id="client-name" placeholder="Maria Silva"></div>
+        <div class="form-group"><label>Empresa</label><input class="form-input" id="client-company" placeholder="Bella Festas"></div>
+        <div class="form-group"><label>E-mail</label><input class="form-input" type="email" id="client-email" placeholder="maria@email.com"></div>
+        <div class="form-group"><label>Telefone</label><input class="form-input" id="client-phone" placeholder="(11) 99999-0000"></div>
+        <div class="form-group full"><label>Endereço</label><input class="form-input" id="client-address" placeholder="Rua das Flores, 123 - São Paulo/SP"></div>
+        <div class="form-group"><label>Como nos conheceu</label><input class="form-input" id="client-source" placeholder="Instagram, Google, Indicação..."></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="client-notes" placeholder="Preferências do cliente, histórico de eventos..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('client-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="ClientsModule.submitForm()" data-i18n="btn.save">Salvar Cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT PROFILE MODAL -->
+<div id="client-profile-modal" class="modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>Perfil do Cliente</h3>
+      <button class="modal-close" onclick="closeModal('client-profile-modal')">×</button>
+    </div>
+    <div class="modal-body" id="client-profile-content"></div>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div id="invoice-modal" class="modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>Visualização da Fatura</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-primary" onclick="InvoiceModule.printInvoice()">🖨 Imprimir / Salvar PDF</button>
+        <button class="modal-close" onclick="closeModal('invoice-modal')">×</button>
+      </div>
+    </div>
+    <div class="modal-body" id="invoice-content"></div>
+  </div>
+</div>
+
+<!-- EVENT MODAL -->
+<div id="event-modal" class="modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3 id="event-modal-title">Novo Evento</h3>
+      <button class="modal-close" onclick="closeModal('event-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="event-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nome do Evento *</label><input class="form-input" id="event-name" placeholder="Casamento da Ana e João"></div>
+        <div class="form-group"><label>Cliente</label><select class="form-input" id="event-client"></select></div>
+        <div class="form-group"><label>Tipo de Evento</label>
+          <select class="form-input" id="event-type">
+            <option value="">— Selecionar tipo —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Data do Evento *</label><input class="form-input" type="date" id="event-date"></div>
+        <div class="form-group"><label>Horário de Montagem</label><input class="form-input" type="time" id="event-setup-time"></div>
+        <div class="form-group"><label>Horário de Desmontagem</label><input class="form-input" type="time" id="event-breakdown-time"></div>
+        <div class="form-group full"><label>Local / Endereço</label><input class="form-input" id="event-location" placeholder="Buffet Jardim das Flores, Rua Principal, 123 - São Paulo/SP"></div>
+        <div class="form-group"><label>Situação</label>
+          <select class="form-input" id="event-status"></select>
+        </div>
+        <div class="form-group"><label>Orçamento (R$)</label><input class="form-input" type="number" id="event-budget" placeholder="0.00"></div>
+        <div class="form-group"><label>Valor Total (R$)</label><input class="form-input" type="number" id="event-amount" placeholder="0.00"></div>
+        <div class="form-group"><label>Entrada Recebida (R$)</label><input class="form-input" type="number" id="event-deposit" placeholder="0.00"></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="event-notes" placeholder="Detalhes do evento, pedidos especiais, ideias de design..."></textarea></div>
+        <div class="form-group full"><label>Equipe Designada</label><div id="event-team"></div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('event-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="EventsModule.submitForm()" data-i18n="btn.save">Salvar Evento</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPE MODAL -->
+<div id="recipe-modal" class="modal-overlay">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h3 id="recipe-modal-title">Nova Receita de Design</h3>
+      <button class="modal-close" onclick="closeModal('recipe-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="recipe-id">
+      <div class="form-grid">
+        <div class="form-group"><label>Nome da Receita *</label><input class="form-input" id="recipe-name" placeholder="Arco Princesa Rosa"></div>
+        <div class="form-group"><label>Tipo de Design</label>
+          <select class="form-input" id="recipe-type">
+            <option value="">— Selecionar tipo —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Cores do tema (separadas por vírgula)</label><input class="form-input" id="recipe-colors" placeholder="#EC4899, #F9A8D4, #fff"></div>
+        <div class="form-group"><label>Duração da Montagem</label><input class="form-input" id="recipe-setup-duration" placeholder="2 horas"></div>
+        <div class="form-group"><label>Horas de Trabalho</label><input class="form-input" type="number" id="recipe-labor-hours" placeholder="3" step="0.5" oninput="RecipesModule.updateRecipeTotals()"></div>
+        <div class="form-group"><label>Valor da Hora (R$)</label><input class="form-input" type="number" id="recipe-labor-rate" value="15" step="0.01" oninput="RecipesModule.updateRecipeTotals()"></div>
+        <div class="form-group full"><label>Observações / Instruções</label><textarea class="form-input" id="recipe-notes" placeholder="Notas de design, dicas, preferências do cliente..."></textarea></div>
+      </div>
+      <div class="divider"></div>
+      <div class="flex-between mb-4">
+        <h4 style="font-weight:700">🎈 Materiais / Itens</h4>
+        <button class="btn btn-ghost btn-sm" id="add-ingredient">+ Adicionar Item</button>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 80px minmax(130px,1fr) 36px;gap:8px;margin-bottom:6px;padding:0 2px">
+        <span style="font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Nome do Item</span>
+        <span style="font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Tamanho</span>
+        <span style="font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Qtd</span>
+        <span style="font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase">Custo unitário (R$)</span>
+        <span></span>
+      </div>
+      <div id="ingredients-container"></div>
+      <div id="recipe-cost-preview" class="recipe-cost-preview"></div>
+
+      <div class="divider"></div>
+      <div class="flex-between mb-3">
+        <h4 style="font-weight:700">📷 Fotos da Montagem <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">(máx. 3)</span></h4>
+      </div>
+      <div class="recipe-photo-previews" id="recipe-photo-previews"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('recipe-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="RecipesModule.submitForm()" data-i18n="btn.save">Salvar Receita</button>
+    </div>
+  </div>
+</div>
+
+<!-- RECIPE VIEW MODAL -->
+<div id="recipe-view-modal" class="modal-overlay">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3>Receita de Design</h3>
+      <button class="modal-close" onclick="closeModal('recipe-view-modal')">×</button>
+    </div>
+    <div class="modal-body" id="recipe-view-content"></div>
+  </div>
+</div>
+
+<!-- INVENTORY MODAL -->
+<div id="inventory-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="inventory-modal-title">Novo Item de Estoque</h3>
+      <button class="modal-close" onclick="closeModal('inventory-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="inventory-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nome do Item *</label><input class="form-input" id="inventory-name" placeholder="Balões Rosa 11 polegadas"></div>
+        <div class="form-group"><label>SKU / Código</label><input class="form-input" id="inventory-sku" placeholder="BAL-11-RSA"></div>
+        <div class="form-group"><label>Categoria</label>
+          <select class="form-input" id="inventory-category">
+            <option value="">— Selecionar —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Quantidade</label><input class="form-input" type="number" id="inventory-quantity" placeholder="0"></div>
+        <div class="form-group"><label>Ponto de Reposição</label><input class="form-input" type="number" id="inventory-reorder" placeholder="10"></div>
+        <div class="form-group"><label>Custo unitário (R$)</label><input class="form-input" type="number" id="inventory-cost" placeholder="0,00" step="0.01"></div>
+        <div class="form-group"><label>Fornecedor</label>
+          <select class="form-input" id="inventory-supplier">
+            <option value="">— Sem Fornecedor —</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="inventory-notes" rows="2" placeholder="Local de armazenamento, observações..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('inventory-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="InventoryModule.submitForm()" data-i18n="btn.save">Salvar Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- RENTAL ITEM MODAL -->
+<div id="rental-item-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Item de Locação</h3>
+      <button class="modal-close" onclick="closeModal('rental-item-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="rental-item-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nome do Item *</label><input class="form-input" id="rental-item-name" placeholder="Painel de Lantejoulas Dourado"></div>
+        <div class="form-group"><label>Categoria</label><input class="form-input" id="rental-item-category" placeholder="Painel, Suporte, Adereço..."></div>
+        <div class="form-group full"><label>Descrição</label><textarea class="form-input" id="rental-item-description" rows="2" placeholder="Tamanho, cor, estado de conservação..."></textarea></div>
+        <div class="form-group"><label>Valor Diário da Locação (R$)</label><input class="form-input" type="number" id="rental-item-rate" placeholder="75.00" step="0.01"></div>
+        <div class="form-group"><label>Caução (R$)</label><input class="form-input" type="number" id="rental-item-deposit" placeholder="100.00" step="0.01"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('rental-item-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="RentalsModule.submitItemForm()" data-i18n="btn.save">Salvar Item</button>
+    </div>
+  </div>
+</div>
+
+<!-- RENTAL OUT MODAL -->
+<div id="rental-out-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Alugar: <span id="rental-out-item-name"></span></h3>
+      <button class="modal-close" onclick="closeModal('rental-out-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="rental-out-item-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Cliente</label><select class="form-input" id="rental-out-client"></select></div>
+        <div class="form-group"><label>Data de Saída *</label><input class="form-input" type="date" id="rental-out-date"></div>
+        <div class="form-group"><label>Data de Devolução *</label><input class="form-input" type="date" id="rental-out-return"></div>
+        <div class="form-group"><label>Valor da Locação (R$)</label><input class="form-input" type="number" id="rental-out-fee" step="0.01"></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="rental-out-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('rental-out-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="RentalsModule.submitRentalForm()" data-i18n="btn.rent_out">Alugar</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCE MODAL -->
+<div id="finance-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="finance-modal-title">Novo Lançamento</h3>
+      <button class="modal-close" onclick="closeModal('finance-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="finance-id">
+      <div class="form-grid">
+        <div class="form-group"><label>Tipo *</label>
+          <select class="form-input" id="finance-type">
+            <option value="income">Receita</option>
+            <option value="expense">Despesa</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Data *</label><input class="form-input" type="date" id="finance-date"></div>
+        <div class="form-group full"><label>Descrição</label><input class="form-input" id="finance-description" placeholder="Pagamento do evento, compra de insumos..."></div>
+        <div class="form-group"><label>Valor (R$) *</label><input class="form-input" type="number" id="finance-amount" placeholder="0,00" step="0.01"></div>
+        <div class="form-group"><label>Categoria</label>
+          <select class="form-input" id="finance-category">
+            <option value="">— Selecionar —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Forma de Pagamento</label>
+          <select class="form-input" id="finance-payment">
+            <option value="">— Selecionar —</option>
+            <option>Dinheiro</option><option>Cheque</option><option>Venmo</option>
+            <option>PayPal</option><option>Zelle</option><option>Cartão de Crédito</option><option>Transferência Bancária</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Evento Vinculado</label><select class="form-input" id="finance-event"></select></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="finance-notes" rows="2" placeholder="Observações adicionais..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('finance-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="FinancesModule.submitForm()" data-i18n="btn.save">Salvar Lançamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMPLOYEE MODAL -->
+<div id="employee-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Membro da Equipe</h3>
+      <button class="modal-close" onclick="closeModal('employee-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="employee-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nome Completo *</label><input class="form-input" id="employee-name" placeholder="João Souza"></div>
+        <div class="form-group"><label>Cargo</label><input class="form-input" id="employee-role" placeholder="Decorador, Motorista, Auxiliar..."></div>
+        <div class="form-group"><label>E-mail</label><input class="form-input" type="email" id="employee-email"></div>
+        <div class="form-group"><label>Telefone</label><input class="form-input" id="employee-phone"></div>
+        <div class="form-group"><label>Valor por hora (R$)</label><input class="form-input" type="number" id="employee-rate" placeholder="15,00" step="0.01"></div>
+        <div class="form-group"><label><input type="checkbox" id="employee-active" checked> Colaborador ativo</label></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="employee-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('employee-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="EmployeesModule.submitForm()" data-i18n="btn.save">Salvar Funcionário</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIMESHEET MODAL -->
+<div id="timesheet-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Horas — <span id="ts-employee-name"></span></h3>
+      <button class="modal-close" onclick="closeModal('timesheet-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ts-employee-id">
+      <div class="form-grid">
+        <div class="form-group"><label>Data *</label><input class="form-input" type="date" id="ts-date"></div>
+        <div class="form-group"><label>Horas Trabalhadas *</label><input class="form-input" type="number" id="ts-hours" placeholder="4,5" step="0.5"></div>
+        <div class="form-group full"><label>Evento Vinculado</label><select class="form-input" id="ts-event"></select></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="ts-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('timesheet-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="EmployeesModule.submitTimesheetForm()" data-i18n="btn.save">Salvar Horas</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMPAIGN MODAL -->
+<div id="campaign-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Campanha de Marketing</h3>
+      <button class="modal-close" onclick="closeModal('campaign-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="campaign-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nome da Campanha *</label><input class="form-input" id="campaign-name" placeholder="Promoção de Primavera Instagram"></div>
+        <div class="form-group"><label>Plataforma</label>
+          <select class="form-input" id="campaign-platform">
+            <option value="">— Selecionar —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Data de Início</label><input class="form-input" type="date" id="campaign-start"></div>
+        <div class="form-group"><label>Data Final</label><input class="form-input" type="date" id="campaign-end"></div>
+        <div class="form-group"><label>Investimento em anúncios (R$)</label><input class="form-input" type="number" id="campaign-spend" placeholder="0,00" step="0.01"></div>
+        <div class="form-group"><label>Leads Gerados</label><input class="form-input" type="number" id="campaign-leads" placeholder="0"></div>
+        <div class="form-group"><label>Receita Gerada (R$)</label><input class="form-input" type="number" id="campaign-revenue" placeholder="0.00" step="0.01"></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="campaign-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('campaign-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="MarketingModule.submitCampaignForm()" data-i18n="btn.save">Salvar Campanha</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT POST MODAL -->
+<div id="post-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Agendar Postagem</h3>
+      <button class="modal-close" onclick="closeModal('post-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Plataforma</label>
+          <select class="form-input" id="post-platform">
+            <option value="">— Selecionar —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Data Agendada</label><input class="form-input" type="date" id="post-date"></div>
+        <div class="form-group full"><label>Legenda</label><textarea class="form-input" id="post-caption" rows="3" placeholder="Escreva a legenda da postagem..."></textarea></div>
+        <div class="form-group full"><label>Hashtags</label><input class="form-input" id="post-hashtags" placeholder="#baloes #decoracaodefesta #festainfantil"></div>
+        <div class="form-group"><label>Situação</label>
+          <select class="form-input" id="post-status">
+            <option value="Draft">Rascunho</option>
+            <option value="Scheduled">Agendado</option>
+            <option value="Posted">Publicado</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('post-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="MarketingModule.submitPostForm()" data-i18n="btn.save">Salvar Postagem</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPLIER MODAL -->
+<div id="supplier-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Fornecedor</h3>
+      <button class="modal-close" onclick="closeModal('supplier-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="supplier-id">
+      <div class="form-grid">
+        <div class="form-group full"><label>Nome do Fornecedor *</label><input class="form-input" id="supplier-name" placeholder="Mundo dos Balões"></div>
+        <div class="form-group"><label>E-mail</label><input class="form-input" type="email" id="supplier-email"></div>
+        <div class="form-group"><label>Telefone</label><input class="form-input" id="supplier-phone"></div>
+        <div class="form-group full"><label>Site</label><input class="form-input" id="supplier-website" placeholder="https://..."></div>
+        <div class="form-group"><label>Prazo de Entrega (dias)</label><input class="form-input" type="number" id="supplier-lead-time" placeholder="3"></div>
+        <div class="form-group"><label>Pedido Mínimo (R$)</label><input class="form-input" type="number" id="supplier-min-order" placeholder="50,00" step="0.01"></div>
+        <div class="form-group full"><label class="checkbox-label"><input type="checkbox" id="supplier-preferred"> ⭐ Fornecedor preferido</label></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="supplier-notes" rows="2" placeholder="Número da conta, descontos, especialidades..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('supplier-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="SuppliersModule.submitForm()" data-i18n="btn.save">Salvar Fornecedor</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div id="order-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Pedido — <span id="order-supplier-name"></span></h3>
+      <button class="modal-close" onclick="closeModal('order-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="order-supplier-id">
+      <div class="form-grid">
+        <div class="form-group"><label>Data do Pedido</label><input class="form-input" type="date" id="order-date"></div>
+        <div class="form-group"><label>Situação</label>
+          <select class="form-input" id="order-status">
+            <option>Pendente</option><option>Enviado</option><option>Recebido</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Itens Pedidos</label><textarea class="form-input" id="order-items" rows="3" placeholder="100 balões rosa 11 pol., 50 estrelas metalizadas brancas..."></textarea></div>
+        <div class="form-group"><label>Valor do Pedido (R$)</label><input class="form-input" type="number" id="order-total" placeholder="0.00" step="0.01"></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="order-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('order-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="SuppliersModule.submitOrderForm()" data-i18n="btn.save">Salvar Pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- MILEAGE MODAL -->
+<div id="mileage-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Registrar Viagem</h3>
+      <button class="modal-close" onclick="closeModal('mileage-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mileage-id">
+      <div class="form-grid">
+        <div class="form-group"><label>Data *</label><input class="form-input" type="date" id="mileage-date"></div>
+        <div class="form-group"><label>Finalidade</label>
+          <select class="form-input" id="mileage-purpose">
+            <option value="">— Selecionar —</option>
+          </select>
+        </div>
+        <div class="form-group"><label>De</label><input class="form-input" id="mileage-from" placeholder="Local de partida"></div>
+        <div class="form-group"><label>Para</label><input class="form-input" id="mileage-to" placeholder="Destino"></div>
+        <div class="form-group"><label>Km *</label><input class="form-input" type="number" id="mileage-miles" placeholder="0" step="0.1"></div>
+        <div class="form-group"><label>Evento Vinculado</label><select class="form-input" id="mileage-event"></select></div>
+        <div class="form-group full"><label>Observações</label><textarea class="form-input" id="mileage-notes" rows="2"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('mileage-modal')" data-i18n="btn.cancel">Cancelar</button>
+      <button class="btn btn-primary" onclick="MileageModule.submitForm()" data-i18n="btn.save">Salvar Viagem</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TAB SWITCHING UTILITY
+══════════════════════════════════════════════ -->
+<script>
+function switchTab(btn, tabId) {
+  const tabBar = btn.closest('.tab-bar');
+  const section = btn.closest('.section');
+  tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  section.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  const tab = document.getElementById(tabId);
+  if (tab) tab.classList.add('active');
+}
+</script>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS — Load order matters
+══════════════════════════════════════════════ -->
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/utils/id.js"></script>
+<script src="js/utils/format.js"></script>
+<script src="js/utils/helpers.js"></script>
+<script src="js/utils/export.js"></script>
+<script src="js/storage/db.js"></script>
+<script src="js/utils/i18n.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/modules/clients.js"></script>
+<script src="js/modules/events.js"></script>
+<script src="js/modules/inventory.js"></script>
+<script src="js/modules/rentals.js"></script>
+<script src="js/modules/finances.js"></script>
+<script src="js/modules/employees.js"></script>
+<script src="js/modules/recipes.js"></script>
+<script src="js/modules/pricing.js"></script>
+<script src="js/modules/marketing.js"></script>
+<script src="js/modules/suppliers.js"></script>
+<script src="js/modules/mileage.js"></script>
+<script src="js/modules/analytics.js"></script>
+<script src="js/modules/settings.js"></script>
+<script src="js/modules/help.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/ui/daterangepicker.js"></script>
+<script src="js/ui/calendar.js"></script>
+<script src="js/ui/invoice.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  /* Toggle da sidebar (desktop: colapsa; mobile: abre/fecha) */
+  (function() {
+    var KEY = 'sidebar_collapsed';
+    function applyState() {
+      if (localStorage.getItem(KEY) === '1') {
+        document.body.classList.add('sidebar-collapsed');
+      }
+    }
+    function decorateNavLinks() {
+      document.querySelectorAll('.nav-link').forEach(function(el) {
+        var label = el.querySelector('.nav-label');
+        if (label && !el.hasAttribute('data-label')) {
+          el.setAttribute('data-label', label.textContent.trim());
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      applyState();
+      decorateNavLinks();
+      var toggle = document.getElementById('sidebar-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', function() {
+          var collapsed = document.body.classList.toggle('sidebar-collapsed');
+          localStorage.setItem(KEY, collapsed ? '1' : '0');
+        });
+      }
+      var mobile = document.getElementById('menu-toggle');
+      if (mobile) {
+        mobile.addEventListener('click', function() {
+          document.body.classList.toggle('sidebar-open');
+        });
+      }
+      // Re-decora após cada re-render de i18n
+      if (window.I18n && typeof window.I18n.applyStaticTranslations === 'function') {
+        var origApply = window.I18n.applyStaticTranslations;
+        window.I18n.applyStaticTranslations = function() {
+          origApply.apply(this, arguments);
+          decorateNavLinks();
+        };
+      }
+    });
+  })();
+</script>
+<script src="https://cdn.gpteng.co/lovable.js" type="module"></script></body>
+</html>
